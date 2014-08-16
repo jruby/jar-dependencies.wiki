@@ -1,17 +1,16 @@
 the notation of the jar or pom dependencies inside a gemspec file is the same as with [JBundler](): <https://github.com/torquebox/maven-tools/wiki/Jarfile#jarpom-dependencies>
 
 this declaration goes into the requirements part of the ```Gem::Specification```
-
-```
+```ruby
 Gem::Specification.new do |s|
   s.requirements << "jar org.bouncycastle:bcpkix-jdk15on, 1.50"
   s.requirements << "jar 'org.bouncycastle:bcprov-jdk15on', '1.50'"
 end
 ```
-note: the parentheses are optional.
+note: the parentheses are optional and it is NOT ruby code - you just can declare jars and poms here.
 
 it is also possible to add a maven scope to it
-```
+```ruby
 Gem::Specification.new do |s|
   s.requirements << "jar org.bouncycastle:bcpkix-jdk15on, 1.50, :scope => :provided"
   s.requirements << "jar 'org.bouncycastle:bcprov-jdk15on', '1.50', :scope => :test"
@@ -53,7 +52,7 @@ there is real need to leave out the jar-dependencies gem, then the above example
 Gem::Specification.new do |s|
   s.requirements << "jar org.bouncycastle:bcpkix-jdk15on, 1.50"
   s.requirements << "jar org.bouncycastle:bcprov-jdk15on, 1.50"
-  s.add_runtime_dependency 'jar-dependencies', '0.0.8'
+  s.add_runtime_dependency 'jar-dependencies', '~> 0.0.8'
 end
 ```
 and the loading code
@@ -63,6 +62,29 @@ require_jar( 'org.bouncycastle', 'bcpkix-jdk15on', '1.50' )
 require_jar( 'org.bouncycastle', 'bcprov-jdk15on', '1.50' )
 ```
 
+drawback: installing the gem the jar installer will generate a file *<gemname>_jars.rb*. see also next example on how to use it.
+
 ## embed the jars with complex dependency tree
 
 the above example are simple example since there are no transitive dependencies of those embedded jars. 
+```ruby
+Gem::Specification.new do |s|
+  s.requirements << 'jar org.apache.solr:solr-solrj:4.9.0'
+  s.add_runtime_dependency 'jar-dependencies', '~> 0.0.8'
+end
+```
+in such a case it is not feasible to write up the require_jar statements for all those transitive jar dependencies.
+
+a rake task can help:
+```ruby
+require 'jar_installer'
+
+desc 'setup jar dependencies and generates <gemname>_jars.rb'
+task :setup do
+  Jars::JarInstaller.install_jars
+end
+```
+the reduces the loading code to
+```require '<gemname>_jars.rb'```
+
+when you install such a gem the *<gemname>_jars.rb* will be generated again which is important in the case the jar dependencies uses version ranges instead of 'maven fixed version hints'. in case of the fixed version hints the generated file will be the same for both - the development case and the during installation.
