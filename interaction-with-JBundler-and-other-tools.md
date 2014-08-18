@@ -1,4 +1,4 @@
-JBundler does obey those jar dependencies from the gemspec of any dependent gem. it does use the [Gem-Artifact](../Gem-Artifact). they will be resolved along with all the jars/poms from the *Jarfile*. JBundler loads **all** jars into the JRubyClassloader and tells the jar-dependencies not to require any more jars, i.e. JBundler takes over the control over all the jars.
+JBundler does obey those jar dependencies from the gemspec of any dependent gem. it does use the [Gem-Artifact](Gem Artifact). they will be resolved along with all the jars/poms from the *Jarfile*. JBundler loads **all** jars into the JRubyClassloader and tells the jar-dependencies not to require any more jars, i.e. JBundler takes over the control over all the jars.
 
 other tools like <https://github.com/torquebox/jruby-maven-plugins> will also obey those declared jars. 
 
