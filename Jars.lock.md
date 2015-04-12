@@ -1,3 +1,5 @@
+**jar-dependencies** does **NOT** produce Jars.lock files in any ways.
+
 ## native maven format
 
 Jars.lock is essentially the output from ```mvn dependency:list -DoutputAbsoluteArtifactFilename=true -DincludeTypes=jar -DoutputScope=true -DoutputFile=Jars.lock``` (here the first line gets ignore as well all the whitespace)
