@@ -26,7 +26,8 @@
   <tr>
     <td>JARS_VENDOR</td>
     <td>jars.vendor</td>
-    <td>true</false>
+    <td>true if jar-dependencies is development<br/>
+    false if jar-dependencies is runtime</td>
     <td>vendors transitive jar-dependencies inside
         the gem while installing the gem.</td>
   </tr>
