@@ -32,7 +32,7 @@ default to **Jars.lock** but can be overwritten by environment **JARS_LOCK** or 
 
 ## maven plugin support
 
-[https://github.com/torquebox/jruby-maven-plugins](gem-maven-plugin) has a **jars-lock** goal which can produce Jars.lock file. see help on this goal for more options.
+[gem-maven-plugin](https://github.com/torquebox/jruby-maven-plugins) has a **jars-lock** goal which can produce Jars.lock file. see help on this goal for more options.
 
 ## using it from the ruby
 
