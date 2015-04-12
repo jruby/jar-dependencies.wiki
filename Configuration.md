@@ -47,7 +47,7 @@
   <tr>
     <td>JARS_HOME</td>
     <td>jars.home</td>
-    <td>{local maven repository as configured with maven}</false>
+    <td>{local maven repository as configured with maven}</td>
     <td>this is the place where the jars get cached.</td>
   </tr>
   <tr>
@@ -59,7 +59,7 @@
   <tr>
     <td>JARS_LOCAL_MAVEN_REPO</td>
     <td>jars.local.maven.repo</td>
-    <td>{local maven repository as configured with maven}</false>
+    <td>{local maven repository as configured with maven}</td>
     <td>can be any directory and is a cache for downloaded jars file via maven. default is to share this cache with maven itself. basically used for testing to separate the cache from Jars.home where jars are lookup for loading/requiring them.</td>
   </tr>
   <tr>
